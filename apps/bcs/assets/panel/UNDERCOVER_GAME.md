@@ -342,6 +342,52 @@ and theme switching.
 [Elimination](test/undercover-game/screenshots/tribunal-ledger/out.png) ·
 [Final verdict](test/undercover-game/screenshots/tribunal-ledger/finished.png)
 
+## 证据拼图 / Evidence Mosaic
+
+In a running Undercover game, open the side panel and select **证据拼图**. The
+six evidence tiles turn the public record into a readable mosaic. Each tile
+shows only a published clue or a completed, attempt-matched speech from the
+current speech run. A three-step strip and the shared workflow graph make the
+current phase explicit: transitive-closure speech, parallel ballots, and the
+referee's final tally.
+
+- **Keyboard-first reading**: Focus a tile and use arrow keys to move between
+  seats. `Enter` or `Space` cycles a read-only marker (`留白` → `待核` → `已核`)
+  and `Escape` returns focus to the first seat. Markers are React state only,
+  so they never reach localStorage, the URL, console output, or vote controls.
+- **Privacy during collection**: Voting shows only sanitized public history and
+  never renders current-run raw speech or ballot text. The private word remains
+  in the authenticated HumanInput action context and is not consumed by this
+  view.
+- **Tie-break clarity**: `pk_speaking` identifies only the tied speakers,
+  while `pk_voting` keeps every living voter in the workflow and limits targets
+  to the tied candidates. Eliminated seats stay in their original tile.
+
+### Try Evidence Mosaic locally
+
+```sh
+cd apps/bcs/assets/panel
+npm ci
+npm exec vite -- --host 127.0.0.1 --port 4178
+```
+
+Open <http://127.0.0.1:4178/test/undercover-game/evidence-mosaic-preview.html>,
+select **证据拼图**, and switch the synthetic scene selector through speech,
+vote, PK, elimination, and finale. Append `?width=320&height=730` to inspect
+the one-column layout. Run `npm run verify` to check type safety, the bundle,
+privacy tests, integration tests, visual checks, and public-asset scans.
+
+[Speech](test/undercover-game/screenshots/evidence-mosaic/speech.png) ·
+[Voting](test/undercover-game/screenshots/evidence-mosaic/vote.png) ·
+[Tie-break](test/undercover-game/screenshots/evidence-mosaic/pk.png) ·
+[Elimination](test/undercover-game/screenshots/evidence-mosaic/out.png) ·
+[Final verdict](test/undercover-game/screenshots/evidence-mosaic/finished.png)
+
+The [Evidence Mosaic preview recording](test/undercover-game/recordings/evidence-mosaic.mp4)
+shows the five synthetic states and the keyboard marker interaction in under
+two minutes. It is a local visual-preview recording and does not send a real
+vote.
+
 ### Recorded game
 
 The [44-second game recording](test/undercover-game/recordings/seat-notebook.mp4)
